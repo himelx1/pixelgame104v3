@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --font-pixel: "Silkscreen", monospace;
+  --font-mono: "IBM Plex Mono", monospace;
+  --ui-bg: #26211d;
+  --ui-bg-hover: #342c26;
+  --ui-bg-active: #1d1815;
+  --ui-border-outer: #120f0d;
+  --ui-border-light: #5c4e41;
+  --ui-border-dark: #191411;
+  --ui-text: #f4efe1;
+  --ui-text-muted: #b8aa95;
+  --ui-accent: #6bd054;
+  --ui-accent-dark: #2f6c2c;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #182420;
+    font-family: var(--font-pixel);
+  }
+
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    touch-action: none;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp stepped pixel-art panel frame */
+.pixel-panel {
+  background-color: rgba(34, 29, 25, 0.92);
+  color: var(--ui-text);
+  border: 2px solid var(--ui-border-outer);
+  box-shadow:
+    inset 2px 2px 0 0 var(--ui-border-light),
+    inset -2px -2px 0 0 var(--ui-border-dark),
+    0 3px 0 0 rgba(10, 8, 6, 0.55);
+}
+
+.pixel-btn {
+  background-color: rgba(42, 36, 31, 0.94);
+  color: var(--ui-text);
+  border: 2px solid var(--ui-border-outer);
+  box-shadow:
+    inset 2px 2px 0 0 var(--ui-border-light),
+    inset -2px -2px 0 0 var(--ui-border-dark),
+    0 3px 0 0 rgba(10, 8, 6, 0.55);
+  transition: transform 80ms steps(2), background-color 80ms steps(2);
+  cursor: pointer;
+}
+
+.pixel-btn:hover {
+  background-color: rgba(58, 49, 41, 0.96);
+}
+
+.pixel-btn:active {
+  background-color: var(--ui-bg-active);
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 0 var(--ui-border-dark),
+    inset -1px -1px 0 0 var(--ui-border-light),
+    0 1px 0 0 rgba(10, 8, 6, 0.55);
+}
+
+.pixel-btn:focus-visible,
+.pixel-input:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.pixel-btn-accent {
+  background-color: #469c38;
+  color: #f8fbf4;
+  border: 2px solid #132812;
+  box-shadow:
+    inset 2px 2px 0 0 #79dc63,
+    inset -2px -2px 0 0 #2b6824,
+    0 3px 0 0 rgba(10, 8, 6, 0.55);
+}
+
+.pixel-btn-accent:hover {
+  background-color: #53b043;
+}
+
+.pixel-btn-accent:active {
+  background-color: #367d2b;
+  transform: translateY(2px);
+}
+
+.pixel-input {
+  background-color: #171310;
+  color: var(--ui-text);
+  border: 2px solid var(--ui-border-outer);
+  box-shadow:
+    inset 2px 2px 0 0 #0c0a08,
+    inset -1px -1px 0 0 #4d4137;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Safe area helpers */
+.safe-top {
+  top: max(12px, env(safe-area-inset-top));
+}
+.safe-bottom {
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+.safe-left {
+  left: max(12px, env(safe-area-inset-left));
+}
+.safe-right {
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-slot {
+  background-color: #191411;
+  border: 2px solid #0e0b09;
+  box-shadow:
+    inset 2px 2px 0 0 #0d0a08,
+    inset -1px -1px 0 0 #4a3e33;
+  transition: border-color 60ms steps(1), background-color 60ms steps(1);
+}
+
+.pixel-slot:hover {
+  background-color: #241d18;
+  border-color: #7c6a57;
+}
+
+.pixel-slot-selected {
+  background-color: #2b231b;
+  border-color: #e6be53;
+  box-shadow:
+    inset 0 0 0 1px #e6be53,
+    0 0 0 1px #120f0d;
+}
+
+.pixel-slot-move {
+  background-color: #223020;
+  border-color: #6bd054;
+  box-shadow: inset 0 0 0 1px #6bd054;
+}
+
+.pixel-btn-warm {
+  background-color: #b56526;
+  color: #fff8ee;
+  border: 2px solid #2b1507;
+  box-shadow:
+    inset 2px 2px 0 0 #e5994d,
+    inset -2px -2px 0 0 #703910,
+    0 3px 0 0 rgba(10, 8, 6, 0.55);
+}
+
+.pixel-btn-warm:hover {
+  background-color: #c9732e;
+}
+
+.pixel-btn-danger {
+  background-color: #8f2737;
+  color: #fff4f4;
+  border: 2px solid #24080c;
+  box-shadow:
+    inset 2px 2px 0 0 #c94b5d,
+    inset -2px -2px 0 0 #57141f,
+    0 3px 0 0 rgba(10, 8, 6, 0.55);
+}
+
+.pixel-btn-danger:hover {
+  background-color: #a63042;
+}
+
+.pixel-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pixel-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  background: #14100d;
+  border: 2px solid #0b0907;
+  box-shadow: inset 1px 1px 0 0 #090706;
+  cursor: pointer;
+}
+
+.pixel-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  background: #6bd054;
+  border: 2px solid #122410;
+  box-shadow: inset 1px 1px 0 0 #9df088;
+}
+
+.pixel-range::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 0;
+  background: #6bd054;
+  border: 2px solid #122410;
+}
+
